@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }} - Smart ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20260219-1315" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-panel">
+        <img class="brand-image" src="{% static 'img/iLogic.jpg' %}" alt="iLogic" />
+      </div>
+
+      <nav class="side-menu">
+        <a class="menu-link {% if active_page == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">
+          <span class="menu-left">
+            <span class="menu-icon">&#8962;</span>
+            <span class="menu-label">Dashboard</span>
+          </span>
+          <span class="menu-chevron menu-chevron-placeholder">&#8250;</span>
+        </a>
+
+        <div class="menu-group {% if inventory_open %}open{% endif %}" data-menu-group>
+          <button class="menu-trigger {% if active_page == 'inventory' %}active{% endif %}" type="button" data-menu-trigger>
+            <span class="menu-left">
+              <span class="menu-icon">&#9776;</span>
+              <span class="menu-label">Inventory</span>
+            </span>
+            <span class="menu-chevron">&#8250;</span>
+          </button>
+
+          <div class="submenu {% if inventory_open %}open{% endif %}" data-submenu>
+            <a class="submenu-link {% if active_page == 'master' %}active{% endif %}" href="{% url 'master' %}">Master <span>&#8250;</span></a>
+            <a class="submenu-link {% if active_page == 'product' %}active{% endif %}" href="{% url 'product' %}">Product <span>&#8250;</span></a>
+            <a class="submenu-link {% if active_page == 'purchase' %}active{% endif %}" href="{% url 'purchase' %}">Purchase <span>&#8250;</span></a>
+            <a class="submenu-link {% if active_page == 'sales' %}active{% endif %}" href="{% url 'sales' %}">Sales <span>&#8250;</span></a>
+            <a class="submenu-link {% if active_page == 'stock' %}active{% endif %}" href="{% url 'stock' %}">Stock <span>&#8250;</span></a>
+            <a class="submenu-link {% if active_page == 'analysis' %}active{% endif %}" href="{% url 'analysis' %}">Analysis <span>&#8250;</span></a>
+          </div>
+        </div>
+
+        <a class="menu-link {% if active_page == 'finance' %}active{% endif %}" href="{% url 'finance' %}">
+          <span class="menu-icon">&#128184;</span>
+          <span class="menu-label">Finance</span>
+          <span class="menu-chevron">&#8250;</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="content-wrap">
+      {% block page_heading %}
+      <h1>{{ page_title }}</h1>
+      {% endblock %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{% static 'js/dashboard.js' %}?v=20260219-1315"></script>
+</body>
+</html>
